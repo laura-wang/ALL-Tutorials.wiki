@@ -9,4 +9,5 @@ Hope this would be helpful to U.
 # 2 Cmake Tutorial
 To get a deeper understand of cmake, you can look at https://www.zhihu.com/question/27455963
 
-For cmake tutorial, pls refer to https://tuannguyen68.gitbooks.io/learning-cmake-a-beginner-s-guide/content/chap1/chap1.html
+For cmake tutorial, pls refer to http://sewm.pku.edu.cn/src/paradise/reference/CMake%20Practice.pdf 
+It is a chinese version.
