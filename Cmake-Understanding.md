@@ -121,15 +121,15 @@ A more detailed illustration of build files will be given in the next section.
 
 Under the Makefile, we can see that 
 ```
-# The top-level source directory on which CMake was run.
+// The top-level source directory on which CMake was run.
 CMAKE_SOURCE_DIR = /home/jlwang/Tutorial/cmake_tutorial/demo1
 
-# The top-level build directory on which CMake was run.
+// The top-level build directory on which CMake was run.
 CMAKE_BINARY_DIR = /home/jlwang/Tutorial/cmake_tutorial/demo1
 ```
 
 Under the CMakeCache.txt, we can see that 
-
+```
 # The top-level source directory on which CMake was run.
 CMAKE_SOURCE_DIR = /home/jlwang/Tutorial/cmake_tutorial/demo1
 
