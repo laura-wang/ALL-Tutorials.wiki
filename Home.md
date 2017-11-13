@@ -11,3 +11,5 @@ To get a deeper understand of cmake, you can look at https://www.zhihu.com/quest
 
 For cmake tutorial, pls refer to http://sewm.pku.edu.cn/src/paradise/reference/CMake%20Practice.pdf 
 It is a chinese version.
+
+And also CmakeFAQ https://cmake.org/Wiki/CMake_FAQ#What_is_an_.22out-of-source.22_build.3F
