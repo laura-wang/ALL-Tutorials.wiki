@@ -62,9 +62,134 @@ make .
 
 And fianlly the build files will be generated in build folder, and the hello.exe will be generated in bin folder.
   
+# Multi-directory Porject
+
+Reference: http://www.jianshu.com/p/8df5b2aba316
+
+Under every directory, there is a CMakeLists.txt.
+
+Under src folder, two folders: hello and world.
+
+Under hello folder, three files: hello.cpp, hello.h, CMakeLists.txt
+
+## hello folder
+hello.h
+``` 
+#ifndef HELLO_H
+#define HELLO_H
+
+void Hello_Print(void);
 
 
- 
+#endif
+```
+
+hello.cpp
+
+```
+#include "hello.h"
+
+#include <stdio.h>
+
+void Hello_Print(void)
+{
+    printf("hello ");
+}
+```
+
+CMakeLists.txt
+
+```
+aux_source_directory (.  DIR_HELLO_SRC)
+
+add_library (hello_lib ${DIR_HELLO_SRC})
+```
+
+## world folder
+
+world.h
+
+```
+#ifndef WORLD_H
+#define WORLD_H
+
+void World_Print(void);
+
+#endif
+```
+
+world.cpp
+
+```
+# include "world.h"
+
+#include <stdio.h>
+
+void World_Print(void)
+{
+   printf("world");
+}
+```
+
+CMakeLists.txt
+
+```
+aux_source_directory(. DIR_WORLD_SRC)
+
+add_library(world_lib ${DIR_WORLD_SRC})
+```
+## src folder
+
+main.cpp
+
+```
+#include "hello/hello.h"
+#include "world/world.h"
+
+int main(int argc, char **argv)
+{
+     Hello_Print();
+     World_Print();
+
+     return 0;
+} 
+```
+
+CMakeLists.txt
+
+```
+SET (EXECUTABLE_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/bin)
+
+aux_source_directory (. DIR_SRC)
+
+add_subdirectory (hello)
+add_subdirectory (world)
+
+
+add_executable(hello_prj ${DIR_SRC})
+target_link_libraries(hello_prj hello_lib world_lib)
+```
+## outside src, main folder
+
+CMakeLists.txt
+
+```
+CMAKE_MINIMUM_REQUIRED(VERSION 2.6)
+
+project(hello_prj)
+
+add_subdirectory(src)
+```
+
+
+
+
+
+
+
+
+
+
 
 
    
